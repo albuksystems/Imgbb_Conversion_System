@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PataHapa Image Link Fixer | Albuk Global</title>
+    <style>
+        :root {
+            --primary: #1e293b; /* Deep Slate / Dark Navy */
+            --accent: #2563eb;  /* Albuk Royal Blue */
+            --accent-hover: #1d4ed8;
+            --success: #10b981; /* Success Green */
+            --success-hover: #059669;
+            --bg: #f8fafc;      /* Soft Light Gray Blue */
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .container {
+            background-color: var(--card-bg);
+            padding: 40px 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+            width: 100%;
+            max-width: 480px;
+            text-align: center;
+        }
+
+        /* Branding Header */
+        .brand-header {
+            margin-bottom: 24px;
+        }
+
+        .brand-logo {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--accent);
+            margin: 0 0 4px 0;
+        }
+
+        h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 0 0 8px 0;
+        }
+
+        .description {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.5;
+            margin: 0 0 28px 0;
+        }
+
+        /* Form Controls */
+        .form-group {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--primary);
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 14px;
+            color: var(--text-main);
+            background-color: #fbfbfe;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(37, 99, 213, 0.15);
+            background-color: #fff;
+        }
+
+        /* Buttons */
+        button {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        button:hover {
+            background-color: var(--accent-hover);
+        }
+
+        /* Result Panel */
+        .result-box {
+            margin-top: 24px;
+            padding: 20px;
+            background-color: #f1f5f9;
+            border-radius: 8px;
+            border-top: 4px solid var(--success);
+            text-align: left;
+            display: none;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .result-box.error {
+            border-top-color: #ef4444;
+            background-color: #fef2f2;
+        }
+
+        .result-box.error label {
+            color: #b91c1c;
+        }
+
+        .result-box.error input[type="text"] {
+            color: #b91c1c;
+            border-color: #fca5a5;
+            background-color: #fff;
+        }
+
+        .copy-btn {
+            background-color: var(--success);
+            margin-top: 12px;
+            padding: 10px;
+            font-size: 14px;
+        }
+
+        .copy-btn:hover {
+            background-color: var(--success-hover);
+        }
+
+        /* Footer Branding */
+        .brand-footer {
+            margin-top: 24px;
+            font-size: 11px;
+            color: var(--text-muted);
+            letter-spacing: 0.05em;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Albuk Global Identity Header -->
+    <div class="brand-header">
+        <p class="brand-logo">Albuk Global</p>
+        <h2>PataHapa Link Fixer</h2>
+    </div>
+    
+    <p class="description">
+        Convert your standard ImgBB viewer links into direct image URLs required for listing products on <strong>patahapa.co.ke</strong>.
+    </p>
+    
+    <div class="form-group">
+        <label for="viewerUrl">Paste ImgBB Link:</label>
+        <input type="text" id="viewerUrl" placeholder="https://ibb.co/xxxxxxxx" autocomplete="off" />
+    </div>
+    
+    <button onclick="convertLink()">Extract Direct Link</button>
+
+    <!-- Contextual Dynamic Results Output -->
+    <div id="resultContainer" class="result-box">
+        <div class="form-group" style="margin-bottom: 0;">
+            <label id="resultLabel" for="directUrl">Ready Direct URL:</label>
+            <input type="text" id="directUrl" readonly />
+        </div>
+        <button class="copy-btn" id="copyBtn" onclick="copyToClipboard()">Copy to Clipboard</button>
+    </div>
+
+    <div class="brand-footer">
+        Powered by Albuk Global Automation Systems
+    </div>
+</div>
+
+<script>
+async function convertLink() {
+    const inputUrl = document.getElementById('viewerUrl').value.trim();
+    const resultContainer = document.getElementById('resultContainer');
+    const directUrlInput = document.getElementById('directUrl');
+    const resultLabel = document.getElementById('resultLabel');
+
+    if (!inputUrl) {
+        alert('Please paste an ImgBB link first.');
+        return;
+    }
+
+    if (!inputUrl.includes('ibb.co/')) {
+        showError('Please enter a valid link that contains "ibb.co/"');
+        return;
+    }
+
+    try {
+        // Safe open-source CORS gateway to fetch webpage markup without proxy issues
+        const proxyUrl = 'https://corsproxy.io/?' + encodeURIComponent(inputUrl);
+        
+        const response = await fetch(proxyUrl);
+        if (!response.ok) throw new Error('Network response failure.');
+        
+        const htmlText = await response.text();
+        
+        const parser = new DOMParser();
+        const doc = parser.parseFromString(htmlText, 'text/html');
+        
+        // Target index data injected by ImgBB engine for preview rendering
+        const ogImage = doc.querySelector('meta[property="og:image"]');
+        
+        if (ogImage && ogImage.content) {
+            resultContainer.classList.remove('error');
+            resultLabel.innerText = "Direct Image URL (Ready for PataHapa):";
+            directUrlInput.value = ogImage.content;
+            resultContainer.style.display = 'block';
+        } else {
+            showError('Unable to extract image metadata. Double check the link layout.');
+        }
+    } catch (error) {
+        showError('Connection error. Please try clicking the button again.');
+        console.error(error);
+    }
+}
+
+function showError(message) {
+    const resultContainer = document.getElementById('resultContainer');
+    const directUrlInput = document.getElementById('directUrl');
+    const resultLabel = document.getElementById('resultLabel');
+    
+    resultContainer.classList.add('error');
+    resultLabel.innerText = "Error Encountered:";
+    directUrlInput.value = message;
+    resultContainer.style.display = 'block';
+}
+
+function copyToClipboard() {
+    const copyText = document.getElementById('directUrl');
+    const copyBtn = document.getElementById('copyBtn');
+    
+    copyText.select();
+    copyText.setSelectionRange(0, 99999);
+    navigator.clipboard.writeText(copyText.value);
+    
+    // Quick interactive feedback loop for users
+    const originalText = copyBtn.innerText;
+    copyBtn.innerText = "Copied!";
+    copyBtn.style.backgroundColor = "#059669";
+    
+    setTimeout(() => {
+        copyBtn.innerText = originalText;
+        copyBtn.style.backgroundColor = "";
+    }, 2000);
+}
+</script>
+
+</body>
+  </html>
+  
